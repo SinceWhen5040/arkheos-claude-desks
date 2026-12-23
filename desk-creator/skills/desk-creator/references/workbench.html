@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(12px,4vw,28px);font:15px/1.44 system-ui,sans-serif;color:#172824;background:#f5f3ec}
+main{max-width:650px;margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding-bottom:14px;border-bottom:1px solid #bcc5bf}
+small,header,footer{font:600 11px/1.35 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+header strong{display:flex;align-items:center;gap:7px;text-transform:none;font:700 16px system-ui;letter-spacing:-.6px}
+header b{width:9px;height:9px;border-radius:50%;background:#fe6c29}
+h1{font-size:clamp(25px,6vw,35px);line-height:1.09;letter-spacing:-.045em;margin:18px 0 8px}
+p{margin:6px 0 12px}
+button{border:1px solid #b1bdb5;background:#fffdf7;color:inherit;border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer;font:600 14px system-ui}
+button[aria-pressed=true],.primary{color:white;background:#184e45;border-color:#184e45}
+button:hover{box-shadow:inset 0 0 0 2px #f29358}button:focus-visible{outline:3px solid #db5614;outline-offset:2px}
+section{padding:16px;border-radius:14px;background:white;margin:14px 0;border:1px solid #dce1da}
+footer{color:#53655b;padding-top:8px}
+</style>
+<main id="app"><header><strong><b></b>ArkheOS</strong><span>Desk Creator</span></header>
+<title>Desk workbench</title>
+<style>
+.row{padding:10px 0;border-bottom:1px solid #e6e7df}
+.row span{flex:1;font-weight:550}button:disabled{opacity:.35;cursor:default}
+input{accent-color:#184e45;width:20px;height:20px;flex-shrink:0}
+label{display:flex;align-items:center;gap:10px;font-weight:600;margin:15px 0 0}
+#result{background:#183d38;color:white}#result small{color:#f8bc89}
+h2{margin:2px 0 6px;letter-spacing:-.04em;font-size:22px}
+#fields button{min-width:44px;font-size:17px}nav{display:flex;gap:6px;flex-wrap:wrap}
+</style>
+<h1 id="heading"></h1><p id="access"></p>
+<section><small>Reusable method</small><ol id="steps"></ol>
+<label><input id="rule" type="checkbox"><span id="ruleName"></span></label></section>
+<section><small>Companion · Move a field up</small><div id="fields"></div></section>
+<section id="result" aria-live="polite"><small>Fictional test · preview</small><h2 id="outcome"></h2><p id="why"></p><nav><button id="change" class="primary"></button><button id="reset">Reset preview</button></nav></section>
+<footer><span>Private design</span><span>Preview only</span></footer></main>
+<script>
+const design={name:"Print Desk",access:"Read supplied records only. Never release an order or contact the customer.",steps:["Match each order to its artwork.","Check the approval record.","Report holds and who can clear them."],correction:"Require approval for the exact artwork revision",fields:["Order","Blocker","Next step"],demo:"200 Pigeon Prom posters",unmatched:"Approval covers revision B. The job calls for C.",matched:"Approval names revision C. The order is still unreleased.",next:"Request approval for revision C.",ready:"Ask the print lead for a release decision."};
+const w=window.WidgetCanvas,el=id=>document.getElementById(id),txt=(id,value)=>el(id).textContent=value;
+txt('heading',design.name);txt('access',design.access);txt('ruleName',design.correction);
+design.steps.forEach(s=>{const n=document.createElement('li');n.textContent=s;el('steps').append(n)});
+const initial=()=>({order:design.fields.map((_,i)=>i),rule:true,matched:false});
+let s=initial();
+function draw(){el('rule').checked=s.rule;const holder=el('fields');holder.replaceChildren();
+ const values=[design.demo,s.matched?design.matched:design.unmatched,s.matched?design.ready:s.rule?design.next:'Ask which approval rule applies.'];
+ s.order.forEach((key,i)=>{const row=document.createElement('div');row.className='row';const label=document.createElement('span');label.textContent=(i+1)+'   '+design.fields[key];const btn=document.createElement('button');btn.disabled=!i;btn.textContent='↑';btn.setAttribute('aria-label','Move '+design.fields[key]+' up');btn.onclick=()=>{if(i){s.order.splice(i-1,0,s.order.splice(i,1)[0]);save()}};row.append(label,btn);holder.append(row)});
+ txt('outcome',s.matched?'Check passed':s.rule?'Hold for approval':'Review required');txt('why',s.order.map(i=>values[i]).join(' · '));txt('change',s.matched?'Restore earlier evidence':'Add matching approval')
+}
+function save(){draw();w?.setState({...s,order:s.order.slice()})}
+function restore(){const v=w?.getState();s=initial();if(Array.isArray(v?.order)&&v.order.every(Number.isInteger)&&v.order.slice().sort().join(',')==='0,1,2')s={order:v.order.slice(),rule:v.rule===true,matched:v.matched===true};draw()}
+el('rule').onchange=e=>{s.rule=e.target.checked;save()};el('change').onclick=()=>{s.matched=!s.matched;save()};el('reset').onclick=()=>{s=initial();save()};addEventListener('widgetcanvas:restore',restore);restore()
+</script></html>
