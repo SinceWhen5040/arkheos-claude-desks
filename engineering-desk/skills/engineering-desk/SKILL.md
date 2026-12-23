@@ -24,4 +24,4 @@ Read [the methods](references/methods.md) for the relevant job brief, drawing re
 
 By default give a concise chat brief with blockers first, then missing drawings, revisions, BOM discrepancies and next steps as applicable. For a supplied ArkheOS-Designs.json use only designs["engineering-desk"].deskStyle.answerStyle and deskStyle.sections as tone and ordering preferences. Always show material uncertainties.
 
-Only on an explicit request for Widget Canvas, and only if available and authorized, use [the companion instructions](references/canvas.md) with the fictional [panel inspection template](references/inspection.html). This optional presentation does not expand access to records or grant permission to publish anything. If unavailable, deliver the same review in chat.
+Only on an explicit request for Widget Canvas, and only if available and authorized, follow the [fictional panel inspection guide](references/canvas.md). This optional presentation does not expand access to records or grant permission to publish anything. If unavailable, deliver the same review in chat.
