@@ -1,0 +1,12 @@
+{
+  "name": "desk-creator",
+  "displayName": "Desk Creator",
+  "description": "Turn a job that worked into a private Claude plugin. Review the steps, keep corrections and test the Desk against changed evidence.",
+  "version": "0.1.0",
+  "author": {
+    "name": "ArkheOS",
+    "url": "https://arkheos.ai"
+  },
+  "homepage": "https://arkheos.ai/desks",
+  "license": "UNLICENSED"
+}
