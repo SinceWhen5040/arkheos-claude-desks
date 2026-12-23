@@ -1,0 +1,12 @@
+{
+  "name": "engineering-desk",
+  "version": "0.2.0",
+  "description": "Review drawing revisions, reconcile bills of materials and compare field evidence. Draft an engineering handoff with the next check for each blocker.",
+  "author": {
+    "name": "ArkheOS",
+    "url": "https://arkheos.ai"
+  },
+  "displayName": "Engineering Desk",
+  "homepage": "https://arkheos.ai/desks",
+  "license": "UNLICENSED"
+}
